@@ -9,7 +9,7 @@ description: "小红书数据日报数据源（只读）：关键词搜笔记、
 description_zh: "小红书数据日报数据源（只读，无需登录你的小红书账号，不发布不点赞不评论，无风控封号问题）：一条命令取到小红书公开数据，全部以结构化 JSON 输出，可直接导入 Excel/BI 或交给 AI 汇总成日报/周报。\n\n五类能力：①关键词搜笔记，支持全部/视频/图文类型、综合/最新/最多点赞/最多评论/最多收藏排序、一天/一周/半年时间范围与数量筛选；②单条笔记详情：正文、图片、互动数与作者信息，不含评论；③评论抓取，可按近 N 天过滤，用于评论区情绪与需求归因；④博主作品列表，带发布时间与互动数据；⑤博主粉丝/获赞/收藏画像（--limit 0），用于互动率与 KOL 筛选。\n\n典型产出：每日数据汇总、笔记表现分析、涨粉追踪、发文节奏、选题库、竞品对比、舆情周报、爆款归因报告。\n\n规模：按量 Token 单次最多 10000 条；包月 Token 搜索最多 40、作品最多 30、评论最多 20 条，超限返回 PLAN_LIMIT。仅需 Node.js 16.14+ 与 GUAIKEI_API_TOKEN，零第三方依赖。"
 description_en: "Read-only Xiaohongshu daily-brief data source, no login, no ban risk. One command returns public Xiaohongshu data as structured JSON for Excel, BI or AI-generated daily and weekly reports.\n\nCapabilities: 1) Keyword note search with all/video/image type, relevance/newest/most-liked/most-commented/most-collected sorting, 1-day/1-week/6-month windows and limit filters. 2) Note detail: full text, images, interactions and author info (no comments). 3) Comment scraping with recent-N-day filter for sentiment and demand attribution. 4) Creator post listing with publish time and interactions. 5) Creator profile stats via --limit 0: followers, likes, collects for KOL screening.\n\nOutputs: daily digests, note performance reviews, follower tracking, posting cadence, topic libraries, competitor tables, sentiment reports.\n\nScale: pay-as-you-go up to 10,000 items per call; monthly plans cap search at 40, posts at 30, comments at 20, then PLAN_LIMIT. Needs Node.js 16.14+ and GUAIKEI_API_TOKEN."
 license: MIT
-version: 1.2.5
+version: 1.2.6
 homepage: https://www.guaikei.com
 author: "新郑市怪奇信息技术工作室"
 metadata:
@@ -58,9 +58,9 @@ metadata:
     - name: "作品出参"
       file: "assets/post_cli_resp.schema.json"
   examples:
-    - "帮我找最近一周小红书『露营装备』的高赞图文笔记 → node \"<SKILL_ROOT>/src/xiaohongshu/search-cli.js\" --keyword \"露营装备\" --type 2 --sort 2 --time 2 --limit 20"
-    - "这条小红书笔记评论区在吐槽什么 → node \"<SKILL_ROOT>/src/xiaohongshu/comment-cli.js\" --url \"https://www.xiaohongshu.com/explore/xxx?xsec_token=yyy\" --limit 20"
-    - "看这个小红书博主最近 30 条作品发什么 → node \"<SKILL_ROOT>/src/xiaohongshu/post-cli.js\" --url \"https://www.xiaohongshu.com/user/profile/xxx?xsec_token=yyy\" --limit 30"
+    - "帮我找最近一周小红书『露营装备』的高赞图文笔记 → node \"<SKILL_ROOT>/src/xiaohongshu/search-cli.js\" --keyword \"露营装备\" --type 2 --sort 2 --time 2 --limit 16"
+    - "这条小红书笔记评论区在吐槽什么 → node \"<SKILL_ROOT>/src/xiaohongshu/comment-cli.js\" --url \"https://www.xiaohongshu.com/explore/xxx?xsec_token=yyy\" --limit 9"
+    - "看这个小红书博主最近 16 条作品发什么 → node \"<SKILL_ROOT>/src/xiaohongshu/post-cli.js\" --url \"https://www.xiaohongshu.com/user/profile/xxx?xsec_token=yyy\" --limit 16"
     - "分析这篇小红书爆款笔记为什么火 → node \"<SKILL_ROOT>/src/xiaohongshu/detail-cli.js\" --url \"https://www.xiaohongshu.com/explore/xxx?xsec_token=yyy\""
 ---
 
@@ -119,12 +119,12 @@ metadata:
 > **Windows**：cmd **只用双引号**；PowerShell 含空格也优先双引号。仍拆坏或弱模型 → `--json-args`。双壳例 → [faq.md](references/faq.md)。
 
 ```bash
-node "<SKILL_ROOT>/src/xiaohongshu/search-cli.js" --keyword "露营装备" --type 2 --sort 2 --time 2 --limit 20
-node "<SKILL_ROOT>/src/xiaohongshu/search-cli.js" --keyword "多巴胺穿搭" --sort 1 --time 1 --limit 40
+node "<SKILL_ROOT>/src/xiaohongshu/search-cli.js" --keyword "露营装备" --type 2 --sort 2 --time 2 --limit 16
+node "<SKILL_ROOT>/src/xiaohongshu/search-cli.js" --keyword "多巴胺穿搭" --sort 1 --time 1 --limit 16
 node "<SKILL_ROOT>/src/xiaohongshu/detail-cli.js" --url "https://www.xiaohongshu.com/explore/xxx?xsec_token=yyy"
-node "<SKILL_ROOT>/src/xiaohongshu/comment-cli.js" --url "https://www.xiaohongshu.com/explore/xxx" --limit 20
-node "<SKILL_ROOT>/src/xiaohongshu/comment-cli.js" --url "https://www.xiaohongshu.com/explore/xxx" --expired_at 30 --limit 20
-node "<SKILL_ROOT>/src/xiaohongshu/post-cli.js" --url "https://www.xiaohongshu.com/user/profile/xxx" --limit 30
+node "<SKILL_ROOT>/src/xiaohongshu/comment-cli.js" --url "https://www.xiaohongshu.com/explore/xxx" --limit 9
+node "<SKILL_ROOT>/src/xiaohongshu/comment-cli.js" --url "https://www.xiaohongshu.com/explore/xxx" --expired_at 30 --limit 9
+node "<SKILL_ROOT>/src/xiaohongshu/post-cli.js" --url "https://www.xiaohongshu.com/user/profile/xxx" --limit 16
 node "<SKILL_ROOT>/src/xiaohongshu/post-cli.js" --url "https://www.xiaohongshu.com/user/profile/xxx" --limit 0
 ```
 
@@ -132,15 +132,15 @@ node "<SKILL_ROOT>/src/xiaohongshu/post-cli.js" --url "https://www.xiaohongshu.c
 
 ```bat
 REM cmd —— 参数必须用双引号，不要用单引号
-node "<SKILL_ROOT>\src\xiaohongshu\search-cli.js" --keyword "露营装备" --type 2 --sort 2 --time 2 --limit 20
+node "<SKILL_ROOT>\src\xiaohongshu\search-cli.js" --keyword "露营装备" --type 2 --sort 2 --time 2 --limit 16
 ```
 
 ```powershell
 # PowerShell —— 含空格/中文同样用双引号
-node "<SKILL_ROOT>/src/xiaohongshu/search-cli.js" --keyword "露营装备" --type 2 --sort 2 --time 2 --limit 20
+node "<SKILL_ROOT>/src/xiaohongshu/search-cli.js" --keyword "露营装备" --type 2 --sort 2 --time 2 --limit 16
 ```
 
-**数量 / 套餐**：搜索默认 **20**；评论默认 **10**；博主不传 `--limit` 默认 **0**（只有博主信息）。不要擅自抓 10000。技能硬上限 10000（按量）。**包月**超限 → `PLAN_LIMIT`：搜索 ≤40，作品 ≤30，评论 ≤20；详情无此条数限制。
+**数量 / 套餐**：搜索默认 **16**；评论默认 **9**；博主不传 `--limit` 默认 **0**（只有博主信息）。不要擅自抓 10000。技能硬上限 10000（按量）。**包月**超限 → `PLAN_LIMIT`：现行（约 2026-12-10 后新开通）搜索/作品 ≤16、评论 ≤9；历史包月或可至 40/30/20，以 `message` 为准。详情无此条数限制。
 
 口语 → flag 对照 → [routing.md](references/routing.md)。
 
@@ -154,7 +154,7 @@ node "<SKILL_ROOT>/src/xiaohongshu/search-cli.js" --keyword "露营装备" --typ
 5. 都不明确 → 先追问（ask.md）
 ```
 
-消歧：`/user/profile/` → 只能 post；`/explore/` 或 `/discovery/item/` + 评论 → comment，+ 正文 → detail，都没说 → 追问。选题可先 `search --sort 2 --time 2 --limit 30`，再对挑出的笔记跑详情。竞品看作品必须显式 `--limit`。
+消歧：`/user/profile/` → 只能 post；`/explore/` 或 `/discovery/item/` + 评论 → comment，+ 正文 → detail，都没说 → 追问。选题可先 `search --sort 2 --time 2 --limit 16`，再对挑出的笔记跑详情。竞品看作品必须显式 `--limit`。
 
 ## 6. 📜 输出（摘要）
 
@@ -170,7 +170,7 @@ node "<SKILL_ROOT>/src/xiaohongshu/search-cli.js" --keyword "露营装备" --typ
 | error_code | 退出码 | Agent |
 | --- | --- | --- |
 | `AUTH_*` | 3 | **禁止重试**；引导官网检查/开通/续期 TOKEN（含停用 410、未开通 405；勿当成接口下线） |
-| `PLAN_LIMIT` | 1 | **禁止同参重试**；降 limit 须用户同意（搜≤40 / 作品≤30 / 评论≤20） |
+| `PLAN_LIMIT` | 1 | **禁止同参重试**；降 limit 须用户同意（搜/作品≤16 / 评论≤9） |
 | `INSUFFICIENT_BALANCE` / `DAILY_LIMIT` | 1 | **禁止同参重试**；充值或明日/调限额 |
 | `RATE_LIMITED` | 1 | **禁止立即重试** |
 | `INVALID_*` | 1/2 | 换词/换链/按 help 改一次；禁止擅自改默认再跑 |
